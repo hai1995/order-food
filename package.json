@@ -12,7 +12,9 @@
     "start": "NODE_ENV=production tsx server/index.ts",
     "typecheck": "tsc --noEmit",
     "db:reset": "tsx server/scripts/reset.ts",
-    "db:clear-orders": "tsx server/scripts/clear-orders.ts"
+    "db:clear-orders": "tsx server/scripts/clear-orders.ts",
+    "demo:export": "tsx server/scripts/export-demo.ts",
+    "build:demo": "VITE_BASE=/order-food/ VITE_DEMO_MODE=1 vite build && tsc --noEmit"
   },
   "dependencies": {
     "better-sqlite3": "12.4.1",

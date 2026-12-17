@@ -14,6 +14,7 @@ import {
 import { QRCodeCanvas } from 'qrcode.react';
 import type { TableInfo } from '@shared/types';
 import { api } from '../../lib/api';
+import { appUrl } from '../../lib/url';
 import { useAuth } from '../../lib/auth';
 import { money } from '../../lib/format';
 import { cn } from '../../lib/utils';
@@ -69,7 +70,7 @@ export function Tables() {
   }, [load]);
 
   const qrTable = tables.find((t) => t.id === qrTableId) || null;
-  const qrUrl = qrTable ? `${window.location.origin}/t/${qrTable.qrToken}` : '';
+  const qrUrl = qrTable ? appUrl(`/t/${qrTable.qrToken}`) : '';
 
   function openCreate() {
     setEditing(null);
@@ -288,7 +289,7 @@ export function Tables() {
                 <Button size="xs" variant="dark" onClick={() => setQrTableId(t.id)}>
                   <QrCode size={13} /> 查看二维码
                 </Button>
-                <a href={`/t/${t.qrToken}`} target="_blank" rel="noreferrer">
+                <a href={appUrl(`/t/${t.qrToken}`)} target="_blank" rel="noreferrer">
                   <Button size="xs" variant="ghost">
                     <ExternalLink size={13} /> 打开点餐页
                   </Button>

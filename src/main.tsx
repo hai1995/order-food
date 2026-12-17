@@ -6,14 +6,23 @@ import { App } from './App';
 import { AuthProvider } from './lib/auth';
 import { ToastProvider } from './lib/toast';
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <BrowserRouter>
-      <ToastProvider>
-        <AuthProvider>
-          <App />
-        </AuthProvider>
-      </ToastProvider>
-    </BrowserRouter>
-  </StrictMode>,
-);
+async function bootstrap() {
+  if (import.meta.env.VITE_DEMO_MODE === '1') {
+    const { installDemoBackend } = await import('./demo/backend');
+    installDemoBackend();
+  }
+  const basename = (import.meta.env.BASE_URL || '/').replace(/\/$/, '') || '/';
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <BrowserRouter basename={basename === '/' ? undefined : basename}>
+        <ToastProvider>
+          <AuthProvider>
+            <App />
+          </AuthProvider>
+        </ToastProvider>
+      </BrowserRouter>
+    </StrictMode>,
+  );
+}
+
+bootstrap();

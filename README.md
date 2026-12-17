@@ -2,7 +2,17 @@
 
 面向中小餐饮门店的一站式点餐与经营管理平台：顾客扫码点餐、后厨出餐看板（KDS）、收银结账、菜单与桌台二维码、优惠营销、经营报表、员工角色权限与多门店管理。
 
-演示品牌为「食刻」，演示门店为「禾味小馆」（中山路店 / 滨江店），内置完整菜单、桌台、优惠券与示例订单。
+演示品牌为「食刻」，演示门店为「禾味小馆」（中山路店 / 滨江店），内置完整菜单、桌台、优惠券与示例订单。默认老板账号为「韩老板」。
+
+## 在线 Demo（GitHub Pages）
+
+无需安装即可直接体验完整交互：<https://hai1995.github.io/order-food/>
+
+- 这是纯前端演示版：所有接口由浏览器内的 Mock 后端模拟，演示数据与操作记录保存在浏览器 `localStorage`，不会上传任何服务器。
+- 支持顾客扫码点餐、下单支付、订单跟踪，以及商家后台全部页面（工作台、订单、后厨 KDS、收银、菜单、桌台二维码、营销、报表、设置、员工）。
+- 演示账号：`admin / admin123`（老板韩老板）、`manager / 123456`、`cashier / 123456`、`kitchen / 123456`。
+- 页面路径采用 `/order-food/` 子路径，直接刷新任意路由由 `404.html` 回退支持。清除浏览器站点数据即可恢复初始演示状态。
+- 推送 `main` 分支将自动通过 GitHub Actions 构建并发布 Demo；本地可用 `npm run build:demo` 构建、`npm run demo:export` 从本地数据库重新导出演示快照。正式上线经营请使用下方「本地开发 / 部署」的真实后端模式。
 
 ## 核心功能
 
@@ -90,6 +100,8 @@ npm run start        # 默认 http://localhost:3001
 | `npm run typecheck` | 仅做 TypeScript 检查 |
 | `npm run db:reset` | **删除数据库**并重新写入整套演示数据（仅开发/演示环境） |
 | `npm run db:clear-orders` | 清空订单、支付、服务呼叫并重置销量与优惠券使用次数（保留配置，适合正式营业前清理演示订单） |
+| `npm run demo:export` | 从本地 SQLite 数据库导出演示快照到 `src/demo/snapshot.json` |
+| `npm run build:demo` | 以 `/order-food/` 子路径 + 前端 Mock 模式构建 GitHub Pages Demo |
 
 ## 项目结构
 
@@ -110,7 +122,9 @@ npm run start        # 默认 http://localhost:3001
 │   ├── pages/merchant/     # 登录、工作台、订单、KDS、收银、菜单、桌台、营销、报表、设置、员工
 │   ├── components/         # UI 组件、顾客端组件、商家订单详情
 │   └── lib/                # API 封装、登录态、购物车、格式化、打印小票
+│   ├── demo/               # GitHub Pages Demo：快照数据与浏览器端 Mock 后端
 ├── public/images/          # 菜品与门店图片
+├── .github/workflows/      # GitHub Pages 自动构建发布工作流
 ├── docs/DEPLOY.md          # 部署与运维手册
 ├── Dockerfile
 ├── docker-compose.yml

@@ -22,6 +22,7 @@ import {
 import type { ServiceRequest } from '@shared/types';
 import { ROLE_LABEL } from '@shared/types';
 import { api } from '../../lib/api';
+import { appUrl } from '../../lib/url';
 import { defaultRouteForRole, routeAllowed, useAuth } from '../../lib/auth';
 import { relativeTime } from '../../lib/format';
 import { cn } from '../../lib/utils';
@@ -252,7 +253,7 @@ export function MerchantLayout() {
 
       <div className="border-t border-line/70 p-3">
         <a
-          href={membership ? (role === 'kitchen' ? '#' : `/s/${membership.slug}`) : '/'}
+          href={membership ? (role === 'kitchen' ? '#' : appUrl(`/s/${membership.slug}`)) : appUrl('/')}
           target="_blank"
           rel="noreferrer"
           className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs text-ink/50 transition hover:bg-ink/[0.05] hover:text-ink"

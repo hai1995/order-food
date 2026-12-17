@@ -14,6 +14,7 @@ import {
   Wallet,
 } from 'lucide-react';
 import { defaultRouteForRole, useAuth } from '../../lib/auth';
+import { assetUrl } from '../../lib/url';
 import { Logo } from '../../components/Logo';
 import { Button, inputCls } from '../../components/ui';
 import { cn } from '../../lib/utils';
@@ -73,7 +74,7 @@ export function MerchantLogin() {
     <div className="flex min-h-dvh bg-cream">
       {/* 左侧品牌区 */}
       <div className="relative hidden w-[46%] overflow-hidden bg-ink lg:flex xl:w-1/2">
-        <img src="/images/hero.jpg" alt="" className="absolute inset-0 h-full w-full object-cover opacity-45" />
+        <img src={assetUrl('/images/hero.jpg')} alt="" className="absolute inset-0 h-full w-full object-cover opacity-45" />
         <div className="absolute inset-0 bg-gradient-to-br from-ink via-ink/80 to-ink/50" />
         <div className="relative z-10 flex w-full flex-col justify-between p-10 xl:p-14">
           <Link to="/">

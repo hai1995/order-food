@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import type { StoreSummary } from '@shared/types';
 import { api } from '../lib/api';
+import { assetUrl } from '../lib/url';
 import { Logo, StoreStamp } from '../components/Logo';
 import { Badge, Button } from '../components/ui';
 import { cn } from '../lib/utils';
@@ -176,7 +177,7 @@ export function Landing() {
           {/* 视觉卡片 */}
           <div className="relative">
             <div className="relative aspect-[4/3.4] overflow-hidden rounded-[32px] border border-white/50 shadow-2xl shadow-ink/25">
-              <img src="/images/hero.jpg" alt="热气腾腾的中式家常菜" className="h-full w-full object-cover" />
+              <img src={assetUrl('/images/hero.jpg')} alt="热气腾腾的中式家常菜" className="h-full w-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-tr from-ink/45 via-transparent to-transparent" />
               <div className="absolute left-4 top-4 flex items-center gap-2 rounded-2xl bg-paper/95 px-3.5 py-2.5 shadow-lg backdrop-blur animate-fade-in">
                 <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-brand text-white">

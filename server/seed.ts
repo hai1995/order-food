@@ -545,7 +545,7 @@ export function seedDatabase() {
   console.log('[seed] 正在初始化演示数据...');
   const now = nowIso();
   const insertUser = db.prepare('INSERT INTO users (username, password_hash, display_name, active, created_at) VALUES (?, ?, ?, 1, ?)');
-  const adminId = Number(insertUser.run('admin', hashPassword('admin123'), '陈老板', now).lastInsertRowid);
+  const adminId = Number(insertUser.run('admin', hashPassword('admin123'), '韩老板', now).lastInsertRowid);
   const managerId = Number(insertUser.run('manager', hashPassword('123456'), '林店长', now).lastInsertRowid);
   const cashierId = Number(insertUser.run('cashier', hashPassword('123456'), '小满', now).lastInsertRowid);
   const kitchenId = Number(insertUser.run('kitchen', hashPassword('123456'), '阿灶', now).lastInsertRowid);

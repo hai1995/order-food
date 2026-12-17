@@ -18,6 +18,15 @@
 
 > 单机 SQLite 足以支撑单店 / 小店连锁的日常订单量。若未来需要多实例横向扩展，再将数据层迁移至 PostgreSQL 等数据库。
 
+### 在线 Demo（GitHub Pages，无需服务器）
+
+- 访问地址：<https://hai1995.github.io/order-food/>
+- 演示版仅包含前端构建产物，由浏览器内 Mock 后端模拟全部 API，数据存于 `localStorage`，不会写入服务器数据库，也不影响正式环境。
+- 仓库已配置 `.github/workflows/deploy-pages.yml`：向 `main` 分支推送后自动执行 `npm ci` → `VITE_BASE=/order-food/ VITE_DEMO_MODE=1 npm run build` → 生成 `404.html` 与 `.nojekyll` → 部署到 GitHub Pages。
+- GitHub 仓库需在 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**（当前已配置）。
+- 本地重新生成演示数据：修改 `server/seed.ts` 或本地数据库后执行 `npm run demo:export`，将新快照提交到 `src/demo/snapshot.json`；本地预览可执行 `npm run build:demo`，再把 `dist/` 部署在 `/order-food/` 路径下。
+- 演示账号与正式环境一致：`admin / admin123`（老板韩老板）、`manager / 123456`、`cashier / 123456`、`kitchen / 123456`。
+
 ### 上线前准备清单
 
 - 一台云服务器（建议 2 核 2G 及以上，Ubuntu 22.04 / Debian 12）。
