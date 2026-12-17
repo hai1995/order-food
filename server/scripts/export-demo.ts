@@ -112,7 +112,7 @@ const serviceRequests = (
 ).map(mapRequest);
 
 const snapshot = {
-  version: 1,
+  version: 2,
   exportedAt: nowIso(),
   users,
   memberships,

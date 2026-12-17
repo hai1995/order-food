@@ -100,7 +100,7 @@ export function Landing() {
 
   const firstStore = stores[0];
   const dineInLink = firstStore?.tableToken ? `/t/${firstStore.tableToken}` : '/merchant/login';
-  const takeawayLink = firstStore ? `/s/${firstStore.slug}` : '/s/hewei-zhongshan';
+  const takeawayLink = firstStore ? `/s/${firstStore.slug}` : '/s/zhengxin-zhongshan';
 
   return (
     <div className="paper-bg min-h-dvh overflow-x-hidden">
@@ -185,7 +185,7 @@ export function Landing() {
                 </span>
                 <div className="leading-tight">
                   <p className="text-[11px] font-semibold text-ink">新订单 · A03 桌</p>
-                  <p className="text-[10px] text-ink/45">禾味红烧肉 ×1 · 清炒时蔬 ×1</p>
+                  <p className="text-[10px] text-ink/45">正欣红烧肉 ×1 · 清炒时蔬 ×1</p>
                 </div>
               </div>
               <div className="absolute bottom-4 right-4 w-[176px] rounded-2xl bg-ink/90 px-4 py-3.5 text-cream shadow-lg backdrop-blur">
@@ -313,7 +313,7 @@ export function Landing() {
       <section id="demo" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-20 sm:px-6">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.26em] text-brand">LIVE DEMO</p>
-          <h2 className="mt-3 font-serif text-[30px] font-bold text-ink sm:text-[36px]">现在就以「禾味小馆」体验一遍</h2>
+          <h2 className="mt-3 font-serif text-[30px] font-bold text-ink sm:text-[36px]">现在就以「正欣餐饮」体验一遍</h2>
           <p className="mt-3 text-[15px] leading-relaxed text-ink/50">
             演示环境内置两家门店、完整菜单、历史订单与后厨看板，可直接用下方入口体验。
           </p>

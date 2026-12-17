@@ -583,7 +583,7 @@ export function MenuManage() {
         <div className="space-y-4">
           <div className="grid gap-3 sm:grid-cols-2">
             <Field label="菜品名称" required>
-              <Input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} maxLength={30} placeholder="例如：禾味红烧肉" />
+              <Input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} maxLength={30} placeholder="例如：正欣红烧肉" />
             </Field>
             <Field label="所属分类">
               <Select value={form.categoryId} onChange={(e) => setForm({ ...form, categoryId: e.target.value })}>

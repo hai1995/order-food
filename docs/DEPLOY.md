@@ -223,7 +223,7 @@ Nginx 配置与 HTTPS 步骤同第 3.3 节，上游仍为 `http://127.0.0.1:3001
 
 ## 5. 首次上线配置
 
-首次启动时数据库为空会自动写入演示数据（品牌「禾味小馆」、两家门店、17 道菜、示例订单与优惠券）。
+首次启动时数据库为空会自动写入演示数据（品牌「正欣餐饮」、两家门店、17 道菜、示例订单与优惠券）。
 
 ### 5.1 演示账号（首次启动后务必修改密码）
 
@@ -244,11 +244,11 @@ Nginx 配置与 HTTPS 步骤同第 3.3 节，上游仍为 `http://127.0.0.1:3001
 4. 如只需单店经营，可在备份数据库后删除演示的滨江店（先不要启动营业）：
    ```bash
    # 示例：SQLite 命令行如未安装，可进入容器执行 node 脚本或安装 sqlite3
-   sqlite3 /var/lib/shike/app.db "DELETE FROM stores WHERE slug='hewei-binjiang';"
+   sqlite3 /var/lib/shike/app.db "DELETE FROM stores WHERE slug='zhengxin-binjiang';"
    ```
    Docker 部署可执行：
    ```bash
-   docker compose exec app node -e "const D=require('better-sqlite3');const db=new D('/app/data/app.db');db.prepare(\"DELETE FROM stores WHERE slug='hewei-binjiang'\").run();db.close();console.log('done')"
+   docker compose exec app node -e "const D=require('better-sqlite3');const db=new D('/app/data/app.db');db.prepare(\"DELETE FROM stores WHERE slug='zhengxin-binjiang'\").run();db.close();console.log('done')"
    ```
 5. 进入「门店设置」填写真实门店名称、标语、介绍、电话、地址、公告、营业时间，上传封面图，确认自动接单与餐后付款开关。
 6. 进入「菜单管理」：

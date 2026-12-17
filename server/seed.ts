@@ -34,7 +34,7 @@ const MENU: CategoryBlueprint[] = [
     description: '慢火与烟火气',
     dishes: [
       {
-        name: '禾味红烧肉',
+        name: '正欣红烧肉',
         description: '五花肉慢火焖足两小时，冰糖炒色，入口即化，配一碗五常米饭最妥帖。',
         image: '/images/dish-hongshaorou.jpg',
         price: 58,
@@ -329,7 +329,7 @@ function createSeedOrder(
   let couponCode: string | undefined;
   if (rng() < (options.couponChance ?? 0.22)) {
     if (itemsSubtotal >= 8000 && rng() < 0.5) couponCode = 'JINRI88';
-    else if (itemsSubtotal >= 5000) couponCode = 'HEWEI5';
+    else if (itemsSubtotal >= 5000) couponCode = 'ZHENGXIN5';
   }
   try {
     const input: CreateOrderInput = {
@@ -415,9 +415,9 @@ function seedStore1ActiveOrders(storeId: number, tableIds: number[], rng: () => 
       const optionIds: number[] = [];
       for (const g of dish.specGroups) {
         if (!g.options.length) continue;
-        if (g.required || name === '禾味红烧肉') {
-          if (name === '禾味红烧肉' && g.name === '份量') optionIds.push(g.options[0].id);
-          else if (name === '禾味红烧肉' && g.name === '加料') {
+        if (g.required || name === '正欣红烧肉') {
+          if (name === '正欣红烧肉' && g.name === '份量') optionIds.push(g.options[0].id);
+          else if (name === '正欣红烧肉' && g.name === '加料') {
             // 加料选卤蛋，展示多选规格
             const opt = g.options.find((o) => o.name === '卤蛋');
             if (opt) optionIds.push(opt.id);
@@ -435,7 +435,7 @@ function seedStore1ActiveOrders(storeId: number, tableIds: number[], rng: () => 
     storeId,
     tableId: tableIds[2],
     orderType: 'dine_in',
-    items: itemsFor([['禾味红烧肉', 1], ['清炒时蔬', 1], ['五常米饭', 2]]),
+    items: itemsFor([['正欣红烧肉', 1], ['清炒时蔬', 1], ['五常米饭', 2]]),
     note: '米饭先上，谢谢',
     dinnerCount: 2,
     source: 'customer',
@@ -557,8 +557,8 @@ export function seedDatabase() {
 
   const store1Id = Number(
     insertStore.run(
-      '禾味小馆 · 中山路店',
-      'hewei-zhongshan',
+      '正欣餐饮 · 中山路店',
+      'zhengxin-zhongshan',
       '现炒家常菜 · 一餐烟火气',
       '开在梧桐里的小馆子，坚持每日采买、现点现炒。招牌红烧肉慢火两小时，酸菜鱼现杀现片，愿你在这里吃到像家一样的一餐。',
       '021-5558 1026',
@@ -576,10 +576,10 @@ export function seedDatabase() {
   );
   const store2Id = Number(
     insertStore.run(
-      '禾味小馆 · 滨江店',
-      'hewei-binjiang',
+      '正欣餐饮 · 滨江店',
+      'zhengxin-binjiang',
       '江畔小馆 · 四季家常味',
-      '滨江边的第二家禾味，落地窗外就是江景。菜单与中山路店一致，晚市建议提前扫码点单减少等待。',
+      '滨江边的第二家正欣，落地窗外就是江景。菜单与中山路店一致，晚市建议提前扫码点单减少等待。',
       '021-5558 2088',
       '滨江大道 168 号 · 江畔里 2 层',
       '',
@@ -631,7 +631,7 @@ export function seedDatabase() {
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, NULL, NULL, ?)`,
   );
   for (const storeId of [store1Id, store2Id]) {
-    insertCoupon.run(storeId, 'HEWEI5', '新客立减 5 元', '满 50 元可用，不与其他优惠叠加', 'fixed', 500, 5000, null, 200, 1, now);
+    insertCoupon.run(storeId, 'ZHENGXIN5', '新客立减 5 元', '满 50 元可用，不与其他优惠叠加', 'fixed', 500, 5000, null, 200, 1, now);
     insertCoupon.run(storeId, 'JINRI88', '招牌 8.8 折', '满 80 元可用，最高减 20 元', 'rate', 8.8, 8000, 2000, 100, 1, now);
     insertCoupon.run(storeId, 'MAN100', '满 100 减 12', '满 100 元立减 12 元', 'fixed', 1200, 10000, null, null, 1, now);
     insertCoupon.run(storeId, 'WEEKEND8', '周末满 60 减 8', '暂未启用的活动券', 'fixed', 800, 6000, null, 80, 0, now);
@@ -650,7 +650,7 @@ export function seedDatabase() {
   // 滨江店一条自动接单中的订单
   {
     const menu = loadMenu(store2Id, false);
-    const dish = menu.dishes.find((d) => d.name === '禾味红烧肉') || menu.dishes[0];
+    const dish = menu.dishes.find((d) => d.name === '正欣红烧肉') || menu.dishes[0];
     const optionIds = dish.specGroups.flatMap((g) => (g.required ? [g.options[0]?.id] : [])).filter(Boolean) as number[];
     createOrder({
       storeId: store2Id,
