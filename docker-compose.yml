@@ -1,0 +1,20 @@
+services:
+  app:
+    build: .
+    image: shike-restaurant:latest
+    container_name: shike-app
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+      DATA_DIR: /app/data
+      TZ: Asia/Shanghai
+    volumes:
+      - shike-data:/app/data
+
+volumes:
+  shike-data:
